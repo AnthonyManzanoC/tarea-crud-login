@@ -1,0 +1,30 @@
+<div class="container" style="max-width: 520px;">
+  <h1>Crear cuenta</h1>
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="form-group mb-3">
+      <label>Nombre</label>
+      <input class="form-control" formControlName="nombre" placeholder="Tu nombre" />
+    </div>
+
+    <div class="form-group mb-3">
+      <label>Email</label>
+      <input class="form-control" formControlName="email" type="email" placeholder="correo@dominio.com" />
+    </div>
+
+    <div class="form-group mb-3">
+      <label>Contraseña</label>
+      <input class="form-control" formControlName="password" type="password" placeholder="••••" />
+    </div>
+
+    <div class="form-group mb-4">
+      <label>Confirmar contraseña</label>
+      <input class="form-control" formControlName="confirm" type="password" placeholder="••••" />
+      <small *ngIf="form.touched && !passMatch" class="text-danger">Las contraseñas no coinciden</small>
+    </div>
+
+    <button class="btn btn-primary" type="submit" [disabled]="form.invalid || !passMatch || loading">
+      {{ loading ? 'Creando...' : 'Crear cuenta' }}
+    </button>
+    <a class="btn btn-link" routerLink="/login">Ya tengo cuenta</a>
+  </form>
+</div>

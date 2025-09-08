@@ -1,0 +1,16 @@
+.brand { font-size: clamp(20px, 2.6vw, 28px); letter-spacing: .5px; }
+.navbar .nav-link { padding: .5rem .75rem; }
+.navbar .nav-link.active { font-weight: 600; border-bottom: 2px solid currentColor; }
+
+/* avatar circular */
+.avatar {
+  width: 28px; height: 28px; display: inline-grid; place-items: center;
+  border-radius: 50%; font-size: 12px; font-weight: 700;
+  background: #0d6efd10; color: #0d6efd; border: 1px solid #0d6efd20;
+}
+
+/* habilitar dropdown sin JS de Bootstrap */
+.dropdown-menu.show { display: block; }
+
+/* opcional: evita que se corte en mobile cuando está dentro del navbar */
+.navbar .dropdown-menu { z-index: 1050; }

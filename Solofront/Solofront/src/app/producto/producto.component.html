@@ -1,0 +1,36 @@
+<div class="container-md">
+  <div class="row align-items-center mb-3">
+    <div class="col">
+      <h1 class="m-0">Lista de Productos</h1>
+    </div>
+    <div class="col-auto">
+      <a class="btn btn-outline-dark" routerLink="/productos/nuevo">Nuevo Producto</a>
+    </div>
+  </div>
+
+  <table class="table table-responsive table-bordered">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Nombre</th>
+        <th>Categoría</th>
+        <th class="text-end">Precio</th>
+        <th class="text-end">Stock</th>
+        <th style="width:160px;">Opciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of lista_productos$; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.categoria }}</td>
+        <td class="text-end">{{ p.precio | number:'1.2-2' }}</td>
+        <td class="text-end">{{ p.stock }}</td>
+        <td class="d-flex gap-2 flex-wrap">
+          <a class="btn btn-sm btn-outline-success" [routerLink]="['/productos/editar', p.id]">Editar</a>
+          <button class="btn btn-sm btn-outline-danger" (click)="eliminarProducto(p.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

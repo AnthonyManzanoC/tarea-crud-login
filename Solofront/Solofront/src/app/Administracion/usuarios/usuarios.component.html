@@ -1,0 +1,62 @@
+<div class="container py-3">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="m-0">Usuarios</h2>
+    <a class="btn btn-outline-primary" routerLink="/register">Nuevo usuario</a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-bordered align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th style="width:70px">#</th>
+          <th>Nombre</th>
+          <th>Correo</th>
+          <th style="width:220px">Opciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of lista; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ u.nombre }}</td>
+          <td>{{ u.correo }}</td>
+          <td class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-secondary" (click)="abrirRoles(u)">Roles</button>
+            <button class="btn btn-sm btn-outline-danger" (click)="eliminar(u.id!)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== NUEVO: panel de roles ===== -->
+  <div *ngIf="rolesOpen" class="card mt-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <strong>Asignar roles a: {{ usuarioSel?.nombre }}</strong>
+      <button type="button" class="btn btn-sm btn-light" (click)="cerrarPanel()">Cerrar ✕</button>
+    </div>
+    <div class="card-body">
+      <div *ngIf="roles.length === 0" class="text-muted">No hay roles disponibles</div>
+
+      <div class="row" *ngIf="roles.length">
+        <div class="col-12 col-md-6" *ngFor="let r of roles">
+          <div class="form-check my-1">
+            <input class="form-check-input"
+                   type="checkbox"
+                   [id]="'rol_'+r.id"
+                   [checked]="rolesAsignados.has(r.id)"
+                   (change)="toggleRol(r.id, $event.target.checked)">
+            <label class="form-check-label" [for]="'rol_'+r.id">{{ r.nombre }}</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-3 d-flex gap-2">
+        <button class="btn btn-primary" [disabled]="guardandoRoles" (click)="guardarRoles()">
+          <span *ngIf="guardandoRoles" class="spinner-border spinner-border-sm me-1"></span>
+          Guardar cambios
+        </button>
+        <button class="btn btn-light" (click)="cerrarPanel()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>

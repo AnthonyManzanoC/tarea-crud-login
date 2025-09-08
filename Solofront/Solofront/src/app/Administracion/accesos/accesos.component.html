@@ -1,0 +1,47 @@
+<div class="container py-3">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="m-0">Accesos</h2>
+    <button class="btn btn-outline-primary" (click)="nuevo()">Nuevo acceso</button>
+  </div>
+
+  <div *ngIf="editMode" class="card card-body mb-3">
+    <div class="row g-2">
+      <div class="col-md-4">
+        <label class="form-label">Nombre (clave)</label>
+        <input class="form-control" [(ngModel)]="edit.nombre" placeholder="CLIENTES_LISTAR, PRODUCTOS_EDITAR...">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Descripción</label>
+        <input class="form-control" [(ngModel)]="edit.descripcion" placeholder="Texto descriptivo">
+      </div>
+      <div class="col-md-2 d-flex align-items-end gap-2">
+        <button class="btn btn-primary w-100" (click)="guardar()">Guardar</button>
+        <button class="btn btn-secondary w-100" (click)="cancelar()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-bordered align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th style="width:70px">#</th>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th style="width:180px">Opciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let a of lista; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ a.nombre }}</td>
+          <td>{{ a.descripcion }}</td>
+          <td class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-success" (click)="editar(a)">Editar</button>
+            <button class="btn btn-sm btn-outline-danger" (click)="eliminar(a.id!)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

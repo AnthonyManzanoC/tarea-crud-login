@@ -1,0 +1,143 @@
+<div class="container-fluid sticky-top shadow-sm bg-white">
+  <div class="container">
+    <nav class="navbar navbar-expand-lg navbar-light" role="navigation" aria-label="Main navigation">
+      <!-- Marca -->
+      <a routerLink="/" class="navbar-brand" (click)="closeMenu()">
+        <h1 class="m-0 brand">iSTUDIO</h1>
+      </a>
+
+      <!-- Botón hamburguesa -->
+      <button
+        class="navbar-toggler ms-auto"
+        type="button"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen"
+        aria-controls="navbarCollapse"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Contenedor colapsable -->
+      <div
+        class="collapse navbar-collapse"
+        id="navbarCollapse"
+        [class.show]="menuOpen"
+      >
+        <ul class="navbar-nav ms-auto align-items-lg-center" role="menubar">
+          <li class="nav-item" role="none">
+            <a routerLink="/"
+               routerLinkActive="active"
+               [routerLinkActiveOptions]="{ exact: true }"
+               class="nav-link"
+               role="menuitem"
+               (click)="closeMenu()">Home</a>
+          </li>
+
+          <li class="nav-item" role="none">
+            <a [routerLink]="['/admin/admin']"
+               routerLinkActive="active"
+               class="nav-link"
+               role="menuitem"
+               (click)="closeMenu()">Usuarios</a>
+          </li>
+
+          <li class="nav-item" role="none">
+            <a routerLink="/admin/roles"
+               routerLinkActive="active"
+               class="nav-link"
+               role="menuitem"
+               (click)="closeMenu()">Roles</a>
+          </li>
+
+          <li class="nav-item" role="none">
+            <a routerLink="/admin/accesos"
+               routerLinkActive="active"
+               class="nav-link"
+               role="menuitem"
+               (click)="closeMenu()">Accesos</a>
+          </li>
+
+          <!-- Dropdown Pages (sin Popper) -->
+          <li class="nav-item dropdown" role="none">
+            <a href="#!"
+               class="nav-link d-flex align-items-center gap-2"
+               role="button"
+               [attr.aria-expanded]="pagesOpen"
+               data-toggle="pages"
+               (click)="togglePages()">
+              Pages
+              <span class="ms-1 small" aria-hidden="true">▾</span>
+            </a>
+            <ul class="dropdown-menu bg-light mt-2" [class.show]="pagesOpen" role="menu">
+              <li><a href="#!" class="dropdown-item" role="menuitem">Features</a></li>
+              <li><a href="#!" class="dropdown-item" role="menuitem">Our Team</a></li>
+              <li><a href="#!" class="dropdown-item" role="menuitem">Testimonial</a></li>
+              <li><a href="#!" class="dropdown-item" role="menuitem">404 Page</a></li>
+            </ul>
+          </li>
+
+          <!-- Productos -->
+          <li class="nav-item" role="none">
+            <a routerLink="/productos"
+               routerLinkActive="active"
+               class="nav-link"
+               role="menuitem"
+               (click)="closeMenu()">Productos</a>
+          </li>
+
+          <!-- Separador visual -->
+          <li class="nav-item d-none d-lg-block mx-2" aria-hidden="true">|</li>
+
+          <!-- Sesión -->
+          <ng-container *ngIf="!loading">
+            <!-- Logeado -->
+            <ng-container *ngIf="nombre; else noUser">
+              <li class="nav-item dropdown" role="none">
+                <a href="#!"
+                   class="nav-link d-flex align-items-center gap-2"
+                   role="button"
+                   [attr.aria-expanded]="userOpen"
+                   data-toggle="user"
+                   (click)="toggleUser()">
+                  <span class="avatar">{{ iniciales }}</span>
+                  <span class="d-none d-sm-inline">Hola, {{ nombre }}</span>
+                  <span class="ms-1 small" aria-hidden="true">▾</span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end bg-light mt-2" [class.show]="userOpen" role="menu">
+                  <li>
+                    <button class="dropdown-item d-flex align-items-center gap-2"
+                            role="menuitem"
+                            [disabled]="cerrando"
+                            (click)="salir()">
+                      <span *ngIf="cerrando" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                      <span>{{ cerrando ? 'Cerrando...' : 'Cerrar sesión' }}</span>
+                    </button>
+                  </li>
+                </ul>
+              </li>
+            </ng-container>
+
+            <!-- No logeado -->
+            <ng-template #noUser>
+              <li class="nav-item" role="none">
+                <a routerLink="/login"
+                   routerLinkActive="active"
+                   class="nav-link"
+                   role="menuitem"
+                   (click)="closeMenu()">Iniciar sesión</a>
+              </li>
+              <li class="nav-item" role="none">
+                <a routerLink="/register"
+                   routerLinkActive="active"
+                   class="nav-link btn btn-sm btn-outline-primary ms-lg-2 mt-2 mt-lg-0 px-3"
+                   role="menuitem"
+                   (click)="closeMenu()">Registrarme</a>
+              </li>
+            </ng-template>
+          </ng-container>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</div>
